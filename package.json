@@ -25,7 +25,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "analyze": "ANALYZE=true vite build",
-    "gen:api": "openapi-typescript http://127.0.0.1:3000/api/docs/json -o src/types/api.d.ts",
+    "gen:api": "openapi-typescript ../Qnya/openapi.json -o src/types/api.d.ts && prettier --write src/types/api.d.ts",
+    "gen:api:url": "openapi-typescript http://127.0.0.1:3000/api/docs/json -o src/types/api.d.ts && prettier --write src/types/api.d.ts",
     "preview": "vite preview",
     "prepare": "node .husky/install.mjs",
     "svgo": "svgo -f src/assets"

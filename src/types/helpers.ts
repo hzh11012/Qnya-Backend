@@ -5,7 +5,8 @@ type HttpMethod = 'get' | 'put' | 'post' | 'delete' | 'patch';
 /**
  * OpenAPI 派生类型工具
  *
- * src/types/api.d.ts 由 `pnpm gen:api` 从后端 /api/docs/json 生成，
+ * src/types/api.d.ts 由 `pnpm gen:api` 从后端仓库的 openapi.json 生成
+ * （`pnpm gen:api:url` 则直连本地后端 /api/docs/json，需服务已加载最新 schema），
  * 这些 helper 统一处理生成格式的固定形态：
  * - 未定义的操作索引结果含 undefined，需先 NonNullable 解包
  * - parameters 的 query/path 是可选属性，同样需要解包

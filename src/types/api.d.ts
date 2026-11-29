@@ -2783,6 +2783,9 @@ export interface paths {
                     animeId: string;
                     animeName: string;
                     animeCover: string;
+                    /** @enum {string} */
+                    animeType:
+                      'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   } | null;
                   /** Format: date-time */
                   createdAt: string;
@@ -3949,6 +3952,9 @@ export interface paths {
                   animeId: string;
                   animeName: string;
                   animeCover: string;
+                  /** @enum {string} */
+                  animeType:
+                    'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                 } | null;
                 /** Format: date-time */
                 createdAt: string;
@@ -4446,7 +4452,8 @@ export interface paths {
                   cover: string;
                   banner: string;
                   status: string;
-                  type: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   director: string;
                   cv: string;
                   year: number;
@@ -4523,7 +4530,8 @@ export interface paths {
                   cover: string;
                   banner: string;
                   status: string;
-                  type: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   director: string;
                   cv: string;
                   year: number;
@@ -4681,6 +4689,8 @@ export interface paths {
                 banners: {
                   /** Format: uuid */
                   animeId: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   /** Format: uuid */
                   videoId: string | null;
                   name: string;
@@ -4694,6 +4704,8 @@ export interface paths {
                 picks: {
                   /** Format: uuid */
                   animeId: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   /** Format: uuid */
                   videoId: string | null;
                   name: string;
@@ -4708,6 +4720,8 @@ export interface paths {
                 collections: {
                   /** Format: uuid */
                   animeId: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   /** Format: uuid */
                   videoId: string | null;
                   name: string;
@@ -4727,6 +4741,9 @@ export interface paths {
                   items: {
                     /** Format: uuid */
                     animeId: string;
+                    /** @enum {string} */
+                    type:
+                      'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                     /** Format: uuid */
                     videoId: string | null;
                     name: string;
@@ -4830,6 +4847,8 @@ export interface paths {
                 items: {
                   /** Format: uuid */
                   animeId: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   name: string;
                   cover: string;
                   remark: string;
@@ -4891,6 +4910,8 @@ export interface paths {
                 items: {
                   /** Format: uuid */
                   animeId: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   name: string;
                   banner: string;
                   /** Format: uuid */
@@ -5062,6 +5083,8 @@ export interface paths {
                   /** Format: uuid */
                   id: string;
                   name: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   season: number;
                   seasonName: string | null;
                   cover: string;
@@ -5080,6 +5103,8 @@ export interface paths {
                   /** Format: uuid */
                   id: string;
                   name: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   season: number;
                   seasonName: string | null;
                   cover: string;
@@ -5463,7 +5488,8 @@ export interface paths {
                   cover: string;
                   banner: string;
                   status: string;
-                  type: string;
+                  /** @enum {string} */
+                  type: 'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   director: string;
                   cv: string;
                   year: number;
@@ -5678,6 +5704,9 @@ export interface paths {
                     animeId: string;
                     animeName: string;
                     animeCover: string;
+                    /** @enum {string} */
+                    animeType:
+                      'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                   } | null;
                   /** Format: date-time */
                   createdAt: string;
@@ -5757,6 +5786,9 @@ export interface paths {
                   animeId: string;
                   animeName: string;
                   animeCover: string;
+                  /** @enum {string} */
+                  animeType:
+                    'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                 } | null;
                 /** Format: date-time */
                 createdAt: string;
@@ -5850,6 +5882,9 @@ export interface paths {
                   animeId: string;
                   animeName: string;
                   animeCover: string;
+                  /** @enum {string} */
+                  animeType:
+                    'movie' | 'japanese' | 'american' | 'chinese' | 'adult';
                 } | null;
                 /** Format: date-time */
                 createdAt: string;
