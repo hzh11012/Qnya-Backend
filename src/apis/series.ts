@@ -7,7 +7,6 @@ type SeriesListItem = SeriesListRes['items'][number];
 type AddSeriesBody = ApiBody<'/api/admin/series/'>;
 type DeleteSeriesParams = ApiPath<'/api/admin/series/{id}', 'delete'>;
 type SeriesOptionRes = ApiData<'/api/admin/series/options'>;
-type SeriesOptionItem = SeriesOptionRes[number];
 
 const fetchSeries = (params: SeriesListParams) => {
   return request.get<SeriesListRes>('/api/admin/series', {
@@ -40,10 +39,8 @@ const fetchSeriesOptions = () => {
 export {
   type SeriesListParams,
   fetchSeries,
-  type SeriesListRes,
   type SeriesListItem,
   type SeriesOptionRes,
-  type SeriesOptionItem,
   createSeries,
   deleteSeries,
   fetchSeriesOptions

@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import Exception from './exception';
 
-export interface FileTreeNode {
+interface FileTreeNode {
   name: string;
   path: string;
   hasChildren: boolean;
@@ -348,4 +348,4 @@ const FileTreeNewFolderItem = React.forwardRef<
   );
 });
 
-export { FileTree, FileTreeItem, FileTreeNewFolderItem };
+export { FileTree };

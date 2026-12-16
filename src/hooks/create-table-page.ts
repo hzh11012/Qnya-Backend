@@ -2,9 +2,7 @@ import { useEffect } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { ColumnFiltersState } from '@tanstack/react-table';
 import { useShallow } from 'zustand/react/shallow';
-import { createTableStore, type SimpleTableStore } from '@/store/base';
-
-type TablePageState = SimpleTableStore;
+import { createTableStore } from '@/store/base';
 
 /** 传给 getParams 的请求参数派生源（只含数据字段，不含 actions） */
 interface TablePageParamsSource {
@@ -180,4 +178,4 @@ function createTablePage<TParams extends Record<string, unknown>, TRes, TItem>({
   return useTablePage;
 }
 
-export { createTablePage, filterValues, type TablePageState };
+export { createTablePage, filterValues };

@@ -14,7 +14,7 @@ interface TaskStatusConfig {
   type: TaskStatusType;
 }
 
-export const taskStatusMap: Record<string, TaskStatusConfig> = {
+const taskStatusMap: Record<string, TaskStatusConfig> = {
   'pending': { label: '待入库', type: 'muted' },
   'completed': { label: '已完成', type: 'success' }
 };

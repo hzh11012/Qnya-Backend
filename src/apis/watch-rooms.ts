@@ -13,9 +13,7 @@ type DeleteWatchRoomParams = ApiPath<
 >;
 
 type RoomMembersRes = ApiData<'/api/admin/watch-room/{roomId}/members'>;
-type RoomMember = RoomMembersRes['items'][number];
 type RoomBansRes = ApiData<'/api/admin/watch-room/{roomId}/bans'>;
-type RoomBan = RoomBansRes['items'][number];
 type RoomMessagesRes = ApiData<'/api/admin/watch-room/{roomId}/messages'>;
 type RoomMessage = RoomMessagesRes['items'][number];
 type RoomMessagesParams = ApiQuery<'/api/admin/watch-room/{roomId}/messages'>;
@@ -80,13 +78,8 @@ const liftWatchRoomBan = ({ roomId, userId }: LiftBanParams) => {
 
 export {
   type WatchRoomListParams,
-  type WatchRoomListRes,
   type WatchRoomListItem,
-  type UpdateWatchRoomBody,
-  type RoomMember,
-  type RoomBan,
   type RoomMessage,
-  type RoomMessagesParams,
   fetchWatchRooms,
   updateWatchRoom,
   deleteWatchRoom,

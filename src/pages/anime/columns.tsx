@@ -11,14 +11,9 @@ import { DataTableArrayTooltip } from '@/components/custom/data-table/data-table
 import { DataTableColumnFilter } from '@/components/custom/data-table/data-table-column-filter';
 import DataTableColumnSort from '@/components/custom/data-table/data-table-column-sort';
 import { DataTablePhotoView } from '@/components/custom/data-table/data-table-photo-view';
+import { ANIME_TYPE_OPTIONS } from '@/lib/anime-types';
 
-export const types = [
-  { label: '剧场版', value: 'movie' },
-  { label: '日番', value: 'japanese' },
-  { label: '美番', value: 'american' },
-  { label: '国番', value: 'chinese' },
-  { label: '里番', value: 'adult' }
-];
+export const types = ANIME_TYPE_OPTIONS;
 
 export const status = [
   { label: '草稿', value: 'draft' },
@@ -30,7 +25,7 @@ export const status = [
 /** 当前年份模块级快照（模块加载时取一次，避免渲染期调用 new Date()） */
 export const currentYear = new Date().getFullYear();
 
-export const years = Array.from(
+const years = Array.from(
   { length: new Date().getFullYear() - 1988 },
   (_, i) => {
     return { label: String(1990 + i), value: String(1990 + i) };

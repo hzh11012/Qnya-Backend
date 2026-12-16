@@ -6,7 +6,6 @@ type TasksListRes = ApiData<'/api/admin/tasks/'>;
 type TasksListItem = TasksListRes['items'][number];
 type DeleteTaskParams = ApiPath<'/api/admin/tasks/{id}', 'delete'>;
 type FileTreeRes = ApiData<'/api/admin/files/tree'>;
-type FileNode = FileTreeRes[number];
 type FileTreeParams = ApiQuery<'/api/admin/files/tree'>;
 type FileIngestParams = ApiBody<'/api/admin/tasks/ingest'>;
 
@@ -45,8 +44,5 @@ export {
   deleteTask,
   fetchFileTree,
   ingestFile,
-  type TasksListRes,
-  type TasksListItem,
-  type FileNode,
-  type FileTreeRes
+  type TasksListItem
 };

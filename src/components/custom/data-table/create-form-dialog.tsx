@@ -53,6 +53,8 @@ interface FormDialogProps<
   TFormProps extends InjectedFormProps<TValues> = InjectedFormProps<TValues>
 > {
   disabled?: boolean;
+  /** 触发器悬浮提示（例如禁用原因） */
+  triggerTitle?: string;
   defaultValues?: DefaultValues<TValues>;
   values?: TValues;
   onRefresh: () => void;
@@ -82,6 +84,7 @@ function createFormDialog<
     FormDialogProps<TValues, TApiParams, TFormProps>
   > = ({
     disabled,
+    triggerTitle,
     defaultValues,
     values,
     onRefresh,
@@ -144,6 +147,7 @@ function createFormDialog<
         <DialogTrigger asChild>
           <Button
             disabled={disabled || isPending}
+            title={triggerTitle}
             {...(triggerVariant !== 'default'
               ? { variant: triggerVariant }
               : {})}
@@ -201,4 +205,4 @@ interface RowActionsProps<T> {
 }
 
 export { createFormDialog };
-export type { FormDialogProps, RowActionsProps };
+export type { RowActionsProps };

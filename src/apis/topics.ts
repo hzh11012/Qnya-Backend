@@ -45,7 +45,5 @@ export {
   createTopic,
   updateTopic,
   deleteTopic,
-  type TopicListRes,
-  type TopicListItem,
-  type UpdateTopicBody
+  type TopicListItem
 };

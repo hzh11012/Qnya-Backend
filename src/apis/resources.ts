@@ -12,4 +12,4 @@ const fetchResources = (params: ResourcesListParams) => {
   });
 };
 
-export { fetchResources, type ResourcesListRes, type ResourcesListItem };
+export { fetchResources, type ResourcesListItem };

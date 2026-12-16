@@ -10,6 +10,7 @@ import {
   MessageCircle,
   MessageSquareText,
   Network,
+  Package,
   ScanSearch,
   Settings,
   Smartphone,
@@ -19,6 +20,7 @@ import {
   Store,
   Tags,
   ThumbsUp,
+  Ticket,
   Timer,
   Tv,
   UserCircle,
@@ -111,6 +113,18 @@ const links: NavItem[] = [
         icon: Smartphone,
         url: '/app-releases',
         lazy: createLazyComponent(() => import('@/pages/app-releases/index'))
+      },
+      {
+        title: '卡包定义',
+        icon: Package,
+        url: '/cards',
+        lazy: createLazyComponent(() => import('@/pages/cards/defs/index'))
+      },
+      {
+        title: '发放记录',
+        icon: Ticket,
+        url: '/cards/packs',
+        lazy: createLazyComponent(() => import('@/pages/cards/packs/index'))
       }
     ]
   },

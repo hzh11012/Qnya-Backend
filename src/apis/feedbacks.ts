@@ -36,7 +36,5 @@ export {
   fetchFeedbacks,
   deleteFeedback,
   updateFeedback,
-  type FeedbackListRes,
-  type FeedbackListItem,
-  type UpdateFeedbackBody
+  type FeedbackListItem
 };

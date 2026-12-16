@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { cn } from '@/lib/utils';
 
-export interface ChartSegment {
+interface ChartSegment {
   label: string;
   value: number;
   /** Tailwind 色类（bg-* / stroke-* 按场景传入） */

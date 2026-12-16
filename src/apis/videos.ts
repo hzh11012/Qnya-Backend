@@ -45,8 +45,5 @@ export {
   createVideo,
   updateVideo,
   deleteVideo,
-  type VideoListRes,
-  type VideoListItem,
-  type AddVideoBody,
-  type EditVideoBody
+  type VideoListItem
 };

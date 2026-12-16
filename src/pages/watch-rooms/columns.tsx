@@ -7,7 +7,7 @@ import { DataTableColumnFilter } from '@/components/custom/data-table/data-table
 import { DataTableTextTooltip } from '@/components/custom/data-table/data-table-text-tooltip';
 import { Badge } from '@/components/ui/badge';
 
-export const visibilityOptions = [
+const visibilityOptions = [
   { label: '公开', value: 'public' },
   { label: '私人', value: 'private' }
 ];

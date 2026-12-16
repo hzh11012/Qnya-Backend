@@ -12,7 +12,7 @@ interface ApiResponse<T = any> {
   data?: T;
 }
 
-export interface RequestConfig extends AxiosRequestConfig {
+interface RequestConfig extends AxiosRequestConfig {
   showSuccessToast?: boolean;
   showErrorToast?: boolean;
 }

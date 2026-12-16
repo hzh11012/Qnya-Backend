@@ -11,7 +11,7 @@ export const APP_PLATFORM_OPTIONS = [
   { label: 'macOS', value: 'macos' }
 ] as const;
 
-export type AppPlatformValue = (typeof APP_PLATFORM_OPTIONS)[number]['value'];
+type AppPlatformValue = (typeof APP_PLATFORM_OPTIONS)[number]['value'];
 
 /** 平台 value → 展示名映射（列表渲染用） */
 export const APP_PLATFORM_LABELS = Object.fromEntries(

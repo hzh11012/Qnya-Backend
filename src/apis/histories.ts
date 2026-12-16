@@ -25,6 +25,5 @@ export {
   type HistoryListParams,
   fetchHistories,
   deleteHistory,
-  type HistoryListRes,
   type HistoryListItem
 };

@@ -22,11 +22,4 @@ const updateUser = (body: EditUserBody) => {
   });
 };
 
-export {
-  type UserListParams,
-  fetchUsers,
-  type UserListRes,
-  type UserListItem,
-  type EditUserBody,
-  updateUser
-};
+export { type UserListParams, fetchUsers, type UserListItem, updateUser };

@@ -17,7 +17,7 @@ interface QbitStatusConfig {
   type: QbitStatusType;
 }
 
-export const qbitStatusMap: Record<string, QbitStatusConfig> = {
+const qbitStatusMap: Record<string, QbitStatusConfig> = {
   // 错误状态 - 红色 (destructive)
   'error': { label: '错误', type: 'destructive' },
   'missingFiles': { label: '文件丢失', type: 'destructive' },

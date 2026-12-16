@@ -65,4 +65,3 @@ function createActionDialog({
 }
 
 export { createActionDialog };
-export type { ActionDialogComponentProps };

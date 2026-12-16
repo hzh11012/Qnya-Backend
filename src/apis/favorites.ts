@@ -25,6 +25,5 @@ export {
   type FavoriteListParams,
   fetchFavorites,
   deleteFavorite,
-  type FavoriteListRes,
   type FavoriteListItem
 };

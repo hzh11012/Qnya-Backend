@@ -185,14 +185,4 @@ function createTableStore<TExtra extends object = object>(
   );
 }
 
-export {
-  resolveUpdater,
-  createTableSlice,
-  createPaginationSlice,
-  createTableStore,
-  type SimpleTableStore,
-  type BaseTableSlice,
-  type BaseTableState,
-  type BasePaginationSlice,
-  type BasePaginationState
-};
+export { createTableStore };

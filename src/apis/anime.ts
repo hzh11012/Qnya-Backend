@@ -9,7 +9,6 @@ type EditAnimeBody = ApiPath<'/api/admin/anime/{id}', 'put'> &
   ApiBody<'/api/admin/anime/{id}', 'put'>;
 type DeleteAnimeParams = ApiPath<'/api/admin/anime/{id}', 'delete'>;
 type AnimeOptionRes = ApiData<'/api/admin/anime/options'>;
-export type AnimeOptionItem = AnimeOptionRes[number];
 
 const fetchAnimes = (params: AnimeListParams) => {
   return request.get<AnimeListRes>('/api/admin/anime', {
@@ -47,7 +46,6 @@ const fetchAnimeOptions = () => {
   });
 };
 
-export type MediaType = ScrapeSearchItem['mediaType'];
 export type ScrapeSearchItem = ApiData<'/api/admin/scrape/search'>[number];
 export type ScrapeDetailResult = ApiData<'/api/admin/scrape/detail'>;
 type ScrapeSearchParams = ApiQuery<'/api/admin/scrape/search'>;
@@ -70,10 +68,7 @@ const scrapeDetail = (params: ScrapeDetailParams) => {
 export {
   type AnimeListParams,
   fetchAnimes,
-  type AnimeListRes,
   type AnimeListItem,
-  type AddAnimeBody,
-  type EditAnimeBody,
   type AnimeOptionRes,
   createAnime,
   deleteAnime,

@@ -1,7 +1,7 @@
 const CN_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 
 /** 阿拉伯数字转中文数字（支持 1-99，超出回退阿拉伯数字） */
-export const toChineseNumber = (n: number): string => {
+const toChineseNumber = (n: number): string => {
   if (!Number.isInteger(n) || n <= 0 || n > 99) return String(n);
   if (n < 10) return CN_DIGITS[n];
   if (n === 10) return '十';

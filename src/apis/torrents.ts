@@ -23,7 +23,6 @@ const createTorrent = (body: AddTorrentsBody) => {
 export {
   type TorrentsListParams,
   fetchTorrents,
-  type TorrentsListRes,
   type TorrentsListItem,
   createTorrent
 };

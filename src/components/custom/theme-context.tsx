@@ -7,7 +7,7 @@ const MEDIA = '(prefers-color-scheme: dark)';
 export const getSystemTheme = (): 'light' | 'dark' =>
   window.matchMedia(MEDIA).matches ? 'dark' : 'light';
 
-export const resolveTheme = (theme: Theme): 'light' | 'dark' =>
+const resolveTheme = (theme: Theme): 'light' | 'dark' =>
   theme === 'system' ? getSystemTheme() : theme;
 
 export const applyTheme = (

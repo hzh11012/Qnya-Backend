@@ -1,12 +1,15 @@
 import { AlertTriangle } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useDashboardStats } from '@/pages/home/use-dashboard-stats';
 import ContentOverview from '@/pages/home/sections/content-overview';
 import InteractionOverview from '@/pages/home/sections/interaction-overview';
 import TaskSystemStatus from '@/pages/home/sections/task-system-status';
 import OperationData from '@/pages/home/sections/operation-data';
+import CardsOverview from '@/pages/home/sections/cards-overview';
 import DataTableRefresh from '@/components/custom/data-table/data-table-refresh';
 
 const Home = () => {
+  const queryClient = useQueryClient();
   const {
     data: stats,
     isPending: loading,
@@ -14,6 +17,11 @@ const Home = () => {
     refetch
   } = useDashboardStats();
   const alertCount = !loading ? (stats?.pending.feedbacks ?? 0) : 0;
+  const handleRefresh = () => {
+    void refetch();
+    // 卡包统计独立请求，与概览一起刷新
+    void queryClient.invalidateQueries({ queryKey: ['cards', 'stats'] });
+  };
 
   return (
     <div className='flex flex-col gap-6'>
@@ -38,7 +46,7 @@ const Home = () => {
               数据概览
             </h1>
             <p className='mt-1 text-sm text-muted'>
-              站点内容、用户互动与任务系统运行情况一览
+              站点内容、用户互动、卡包掉落与任务系统运行情况一览
             </p>
           </div>
           <div className='flex items-center gap-3'>
@@ -52,7 +60,7 @@ const Home = () => {
               </div>
             )}
             <DataTableRefresh
-              onRefresh={() => refetch()}
+              onRefresh={handleRefresh}
               disabled={loading}
             />
           </div>
@@ -78,6 +86,7 @@ const Home = () => {
             stats={stats}
             loading={showSkeleton}
           />
+          <CardsOverview />
         </>
       ) : null}
     </div>

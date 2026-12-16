@@ -36,7 +36,5 @@ export {
   fetchScores,
   deleteScore,
   updateScore,
-  type ScoreListRes,
-  type ScoreListItem,
-  type UpdateScoreBody
+  type ScoreListItem
 };

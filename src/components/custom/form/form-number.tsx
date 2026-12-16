@@ -19,6 +19,7 @@ interface FormNumberProps<TFieldValues extends FieldValues = FieldValues> {
   maxValue?: number;
   /** 失焦吸附/钳制的步进粒度（如 step=0.5：输 13.2 修正为 13、13.25 修正为 13.5）；加减按钮与方向键固定按 1 步进 */
   step?: number;
+  disabled?: boolean;
 }
 
 const FormNumber = <TFieldValues extends FieldValues>({
@@ -28,7 +29,8 @@ const FormNumber = <TFieldValues extends FieldValues>({
   placeholder = '请输入',
   step = 1,
   minValue = 0,
-  maxValue = 65535
+  maxValue = 65535,
+  disabled = false
 }: FormNumberProps<TFieldValues>) => {
   const buttonClass = cn(
     '-ms-px flex aspect-square h-[inherit] items-center justify-center bg-transparent text-button-foreground cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50'
@@ -73,7 +75,8 @@ const FormNumber = <TFieldValues extends FieldValues>({
               step={step}
               value={field.value}
               onChange={field.onChange}
-              formatOptions={{ useGrouping: false }}
+              isDisabled={disabled}
+              formatOptions={{ useGrouping: false, maximumFractionDigits: 2 }}
             >
               <Group
                 className={cn(
@@ -96,7 +99,7 @@ const FormNumber = <TFieldValues extends FieldValues>({
                   type='button'
                   aria-label='减少'
                   className={cn(buttonClass, 'border-r')}
-                  disabled={!canBump(field.value, -1)}
+                  disabled={disabled || !canBump(field.value, -1)}
                   onClick={() => bump(field, -1)}
                 >
                   <Minus
@@ -118,7 +121,7 @@ const FormNumber = <TFieldValues extends FieldValues>({
                   type='button'
                   aria-label='增加'
                   className={cn(buttonClass, 'border-l')}
-                  disabled={!canBump(field.value, 1)}
+                  disabled={disabled || !canBump(field.value, 1)}
                   onClick={() => bump(field, 1)}
                 >
                   <Plus

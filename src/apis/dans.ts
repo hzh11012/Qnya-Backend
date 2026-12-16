@@ -24,7 +24,6 @@ const deleteDanmaku = (params: DeleteDanmakuParams) => {
 export {
   fetchDanmakus,
   deleteDanmaku,
-  type DanmakuListRes,
   type DanmakuListItem,
   type DanmakuListParams
 };

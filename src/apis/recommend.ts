@@ -1,7 +1,7 @@
 import request from '@/lib/request';
 import type { ApiData } from '@/types/helpers';
 
-export type RecommendStatusResponse = ApiData<'/api/admin/recommend/status'>;
+type RecommendStatusResponse = ApiData<'/api/admin/recommend/status'>;
 
 /** 推荐系统状态：共现矩阵最近重建时间、亲和记录数、可推荐番剧数 */
 export const fetchRecommendStatus = () => {
