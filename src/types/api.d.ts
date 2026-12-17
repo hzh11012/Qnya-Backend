@@ -1078,6 +1078,8 @@ export interface paths {
           'application/json': {
             /** Format: uuid */
             defId: string;
+            /** @default 1 */
+            quantity?: number;
             emails?: string[];
           };
         };

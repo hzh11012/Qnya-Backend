@@ -26,6 +26,8 @@ const AnimeForm: React.FC<AnimeFormProps> = ({
   seriesOption,
   tagsOption
 }) => {
+  const type = form.watch('type');
+
   const handleTmdbSelect = (detail: ScrapeDetailResult) => {
     if (detail.name) form.setValue('name', detail.name);
     if (detail.description) form.setValue('description', detail.description);
@@ -67,14 +69,25 @@ const AnimeForm: React.FC<AnimeFormProps> = ({
             label='所属季'
             control={form.control}
             name='season'
+            minValue={0}
             maxValue={100}
+            step={0.5}
+            placeholder={
+              type === 'movie'
+                ? '填系列内位置号，如 0 / 1.5 / 2.5'
+                : '正季填 1/2，季间可填 1.5'
+            }
           />
           <FormInput
             label='所属季名称'
             control={form.control}
             maxLength={25}
             name='seasonName'
-            placeholder='不填时展示为「第N季」'
+            placeholder={
+              type === 'movie'
+                ? '不填自动展示「剧场版」；总集篇可填此覆盖'
+                : '不填时展示为「第N季」'
+            }
           />
         </div>
         <FormInput

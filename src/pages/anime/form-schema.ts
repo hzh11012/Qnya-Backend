@@ -3,7 +3,11 @@ import z from 'zod';
 const baseSchema = z.object({
   seriesId: z.string('番剧系列不能为空').trim().min(1, '番剧系列不能为空'),
   name: z.string().trim().min(1, '番剧名称不能为空'),
-  season: z.number('所属季不能为空').min(0),
+  season: z
+    .number('所属季不能为空')
+    .min(0, '所属季不能小于 0')
+    .max(100, '所属季不能大于 100')
+    .multipleOf(0.5, '所属季仅支持 0.5 的整数倍（如 0、1.5、2）'),
   seasonName: z
     .string('所属季名称不能为空')
     .trim()

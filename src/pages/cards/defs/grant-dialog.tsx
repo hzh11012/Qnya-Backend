@@ -4,6 +4,7 @@ import { grantCards, type CardGrantBody } from '@/apis/cards';
 import { createFormDialog } from '@/components/custom/data-table/create-form-dialog';
 import { Form } from '@/components/ui/form';
 import FormSelect from '@/components/custom/form/form-select';
+import FormNumber from '@/components/custom/form/form-number';
 import FormTextarea from '@/components/custom/form/form-textarea';
 
 const splitEmails = (text: string) =>
@@ -15,6 +16,11 @@ const splitEmails = (text: string) =>
 const grantFormSchema = z
   .object({
     target: z.enum(['all', 'selected']),
+    quantity: z
+      .number('发放数量不能为空')
+      .int('发放数量必须是整数')
+      .min(1, '发放数量不能小于 1')
+      .max(100, '单名用户最多发放 100 个'),
     emails: z.string()
   })
   .superRefine((value, ctx) => {
@@ -66,6 +72,9 @@ interface GrantFormProps {
 
 const GrantForm: React.FC<GrantFormProps> = ({ form, onSubmit, defTitle }) => {
   const target = useWatch({ control: form.control, name: 'target' });
+  const quantity = useWatch({ control: form.control, name: 'quantity' });
+  const count =
+    typeof quantity === 'number' && !Number.isNaN(quantity) ? quantity : 1;
 
   return (
     <Form {...form}>
@@ -83,6 +92,13 @@ const GrantForm: React.FC<GrantFormProps> = ({ form, onSubmit, defTitle }) => {
           name='target'
           options={targetOptions}
         />
+        <FormNumber
+          label='发放数量（每名用户）'
+          control={form.control}
+          name='quantity'
+          minValue={1}
+          maxValue={100}
+        />
         {target === 'selected' && (
           <FormTextarea
             label='用户邮箱（多个用换行或逗号分隔，最多 500 个）'
@@ -93,8 +109,8 @@ const GrantForm: React.FC<GrantFormProps> = ({ form, onSubmit, defTitle }) => {
         )}
         <p className='rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400'>
           {target === 'all'
-            ? '将给所有启用中且有权限接收该卡包的账号各发放 1 个待开卡包（来源记为「后台发放」）；无权限看到该卡包池子的账号（如无里番权限）会自动跳过，操作不可撤销。'
-            : '仅给列出的邮箱对应用户各发放 1 个待开卡包；邮箱不存在、账号已停用或无权接收该卡包（如无里番权限）都会导致整批失败。'}
+            ? `将给所有启用中且有权限接收该卡包的账号各发放 ${count} 个待开卡包（来源记为「后台发放」）；无权限看到该卡包池子的账号（如无里番权限）会自动跳过，操作不可撤销。`
+            : `仅给列出的邮箱对应用户各发放 ${count} 个待开卡包；邮箱不存在、账号已停用或无权接收该卡包（如无里番权限）都会导致整批失败。`}
         </p>
       </form>
     </Form>
@@ -121,7 +137,7 @@ interface GrantDialogProps {
   onRefresh: () => void;
 }
 
-/** 行内「发放」：手动给全体/指定用户各发 1 个该定义的包 */
+/** 行内「发放」：手动给全体/指定用户各发 N 个该定义的包 */
 const GrantDialog: React.FC<GrantDialogProps> = ({
   defId,
   defTitle,
@@ -132,9 +148,10 @@ const GrantDialog: React.FC<GrantDialogProps> = ({
     disabled={disabled}
     triggerTitle={disabled ? '池子数量低于门槛，暂不可发放' : undefined}
     onRefresh={onRefresh}
-    defaultValues={{ target: 'all', emails: '' }}
+    defaultValues={{ target: 'all', quantity: 1, emails: '' }}
     transformSubmit={(values): CardGrantBody => ({
       defId,
+      quantity: values.quantity,
       emails:
         values.target === 'selected' ? parseEmails(values.emails) : undefined
     })}

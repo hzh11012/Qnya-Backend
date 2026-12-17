@@ -190,7 +190,11 @@ const getColumns = (
       accessorKey: 'season',
       header: '所属季',
       cell: ({ row }) =>
-        formatSeason(row.original.season, row.original.seasonName)
+        formatSeason(
+          row.original.season,
+          row.original.seasonName,
+          row.original.type
+        )
     },
     {
       accessorKey: 'avgScore',

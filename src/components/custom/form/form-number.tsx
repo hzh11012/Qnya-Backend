@@ -42,14 +42,13 @@ const FormNumber = <TFieldValues extends FieldValues>({
     dir: 1 | -1
   ) => {
     const { value } = field;
-    const base =
-      typeof value === 'number' && !Number.isNaN(value)
-        ? value
-        : dir === 1
-          ? minValue
-          : maxValue;
-    const next = dir === 1 ? Math.floor(base + 1) : Math.ceil(base - 1);
-    if (next === base) return;
+    // 空值（可为 null / undefined / NaN）任一步进都从最小值起步
+    if (typeof value !== 'number' || Number.isNaN(value)) {
+      field.onChange(minValue);
+      return;
+    }
+    const next = dir === 1 ? Math.floor(value + 1) : Math.ceil(value - 1);
+    if (next === value) return;
     field.onChange(
       dir === 1 ? Math.min(next, maxValue) : Math.max(next, minValue)
     );
@@ -73,8 +72,10 @@ const FormNumber = <TFieldValues extends FieldValues>({
               minValue={minValue}
               maxValue={maxValue}
               step={step}
-              value={field.value}
-              onChange={field.onChange}
+              value={field.value ?? undefined}
+              onChange={value =>
+                field.onChange(Number.isNaN(value) ? undefined : value)
+              }
               isDisabled={disabled}
               formatOptions={{ useGrouping: false, maximumFractionDigits: 2 }}
             >
