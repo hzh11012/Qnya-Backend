@@ -86,19 +86,21 @@ const GrantForm: React.FC<GrantFormProps> = ({ form, onSubmit, defTitle }) => {
           <span className='text-muted'>发放卡包：</span>
           <span className='font-medium'>{defTitle}</span>
         </div>
-        <FormSelect
-          label='发放对象'
-          control={form.control}
-          name='target'
-          options={targetOptions}
-        />
-        <FormNumber
-          label='发放数量（每名用户）'
-          control={form.control}
-          name='quantity'
-          minValue={1}
-          maxValue={100}
-        />
+        <div className='grid grid-cols-2 gap-4 items-start'>
+          <FormSelect
+            label='发放对象'
+            control={form.control}
+            name='target'
+            options={targetOptions}
+          />
+          <FormNumber
+            label='发放数量'
+            control={form.control}
+            name='quantity'
+            minValue={1}
+            maxValue={100}
+          />
+        </div>
         {target === 'selected' && (
           <FormTextarea
             label='用户邮箱（多个用换行或逗号分隔，最多 500 个）'
